@@ -18,15 +18,15 @@ require (
 	github.com/forkcloser/vz v0.1.0
 	github.com/google/go-containerregistry v0.22.1
 	github.com/mdlayher/vsock v1.4.0
-	github.com/moby/buildkit v0.35.1
+	github.com/moby/buildkit v0.35.2
 	github.com/moby/sys/capability v0.5.0
 	github.com/mycophonic/primordium v0.15.1
 	github.com/opencontainers/runtime-spec v1.3.0
-	github.com/tonistiigi/fsutil v0.0.0-20261103125000-e075fd9305eb
+	github.com/tonistiigi/fsutil v0.0.0-20261209151937-4358837182c7
 	github.com/vishvananda/netlink v1.3.1
 	golang.org/x/sys v0.51.0
 	golang.org/x/term v0.48.0
-	google.golang.org/grpc v1.85.0
+	google.golang.org/grpc v1.85.1
 	google.golang.org/protobuf v1.36.12
 )
 
