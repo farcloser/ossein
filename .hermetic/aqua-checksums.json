@@ -291,23 +291,23 @@
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/protocolbuffers/protobuf/v36.2/protoc-36.2-linux-aarch_64.zip",
-      "checksum": "8B8F18BD2B30346EFBC698DD5A73DD7C805F3EF8380F6DFC95C768F3F1852F6A",
+      "id": "github_release/github.com/protocolbuffers/protobuf/v37.0/protoc-37.0-linux-aarch_64.zip",
+      "checksum": "65C266336AD9EAA4BA9EEA385BA33F226286DEDB04F299BC428F359BAFA78460",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/protocolbuffers/protobuf/v36.2/protoc-36.2-linux-x86_64.zip",
-      "checksum": "121F6C7AFE1D4D0E3EA6AAB9432038599250134CBF4474CB1167D2C7DECD4278",
+      "id": "github_release/github.com/protocolbuffers/protobuf/v37.0/protoc-37.0-linux-x86_64.zip",
+      "checksum": "AFA8F4004B4C8F446C03359258F6819D57BF061E6A92D5D52B42949A28C6BA88",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/protocolbuffers/protobuf/v36.2/protoc-36.2-osx-aarch_64.zip",
-      "checksum": "9CD98A532C5C5E0C4161314DE0225DE27E4C8A323917B6EA7B1B714D3AE23466",
+      "id": "github_release/github.com/protocolbuffers/protobuf/v37.0/protoc-37.0-osx-aarch_64.zip",
+      "checksum": "72926ACC267C6DA43AE81B8D1BA099C700A6A453D517E44EE12980F05CD59BE5",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/protocolbuffers/protobuf/v36.2/protoc-36.2-win64.zip",
-      "checksum": "F0C128DC0D8492ECEECE83BB459A4C0E316764B929FFBF1AA416357FD644EDD3",
+      "id": "github_release/github.com/protocolbuffers/protobuf/v37.0/protoc-37.0-win64.zip",
+      "checksum": "52C6D9C7E3172F1B4FDD4FE4701F6F743ACD95A0CB8CBC8D780CF540CE98EC54",
       "algorithm": "sha256"
     },
     {
