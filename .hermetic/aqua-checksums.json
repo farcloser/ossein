@@ -216,28 +216,28 @@
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/moby/buildkit/v0.35.1/buildkit-v0.35.1.darwin-arm64.tar.gz",
-      "checksum": "69A84F3D350CAA927B398A8FF65130B02B28E72E80D083893DEA17606682DF86",
+      "id": "github_release/github.com/moby/buildkit/v0.35.2/buildkit-v0.35.2.darwin-arm64.tar.gz",
+      "checksum": "F1398FA6A70F4CCE0B04C83458982B1CD63A1916F13D9834E4CDC34B16950149",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/moby/buildkit/v0.35.1/buildkit-v0.35.1.linux-amd64.tar.gz",
-      "checksum": "B248C2B91698AAFEF11818FE8B681DC5E341581F7D5676709FF45CA1F29B0408",
+      "id": "github_release/github.com/moby/buildkit/v0.35.2/buildkit-v0.35.2.linux-amd64.tar.gz",
+      "checksum": "4C4F173E211D644CC02B04F6AF5701D570888EDCC28509E2B2835FA1CFF49B67",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/moby/buildkit/v0.35.1/buildkit-v0.35.1.linux-arm64.tar.gz",
-      "checksum": "46C7D1799250BD8B31266ED718715AB9D3464BAD0455D5BFBE48E2EEB92CA965",
+      "id": "github_release/github.com/moby/buildkit/v0.35.2/buildkit-v0.35.2.linux-arm64.tar.gz",
+      "checksum": "57DEF7822B3159B49843BCCE41ADDE80F5622D0F28352ACD5779A082B6AB9EB1",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/moby/buildkit/v0.35.1/buildkit-v0.35.1.windows-amd64.tar.gz",
-      "checksum": "5E9D59A218632A99C7F8590D49522A139E9AC57CEA53A1F6EB92BD5E9C8EB199",
+      "id": "github_release/github.com/moby/buildkit/v0.35.2/buildkit-v0.35.2.windows-amd64.tar.gz",
+      "checksum": "49116AC40B82C0C0B994F3381C3A363A0636BE18DD0FE4434ED3BAF1F6E694E0",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/moby/buildkit/v0.35.1/buildkit-v0.35.1.windows-arm64.tar.gz",
-      "checksum": "D03347F2B6933B6E8CB99C90BDAE147DAF355D0D20A5B590CD2E437A5008CE8F",
+      "id": "github_release/github.com/moby/buildkit/v0.35.2/buildkit-v0.35.2.windows-arm64.tar.gz",
+      "checksum": "C3723C24188ED488FA7E8FECEC44438E3EB8A5448EF67399DB1901C0102AB370",
       "algorithm": "sha256"
     },
     {
