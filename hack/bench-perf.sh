@@ -172,8 +172,17 @@ kernel_of() { "$@" uname -r 2>/dev/null | tr -d '[:space:]'; }
 # Shim ONLY ssh (one symlink in a temp dir, prepended) rather than prepending /usr/bin wholesale
 # — that would also shadow homebrew's git/python/etc — so podman/lima/nerdctl still resolve from
 # homebrew. No-op when PATH's ssh already does AES-GCM.
-if ! focus_skip && lima_avail && ! ssh -Q cipher 2>/dev/null | grep -q 'aes128-gcm@openssh.com'; then
-  if /usr/bin/ssh -Q cipher 2>/dev/null | grep -q 'aes128-gcm@openssh.com'; then
+#
+# The cipher list is captured, then searched: under pipefail, `ssh -Q cipher | grep -q` reads as
+# a miss whenever grep quits at its first match and ssh takes SIGPIPE on the rest of the list.
+ssh_has_aes_gcm() {
+  local ciphers
+  ciphers="$("$1" -Q cipher 2>/dev/null)" || return 1
+  grep -q 'aes128-gcm@openssh.com' <<<"$ciphers"
+}
+
+if ! focus_skip && lima_avail && ! ssh_has_aes_gcm ssh; then
+  if ssh_has_aes_gcm /usr/bin/ssh; then
     SSH_SHIM="$(mktemp -d)"; ln -s /usr/bin/ssh "$SSH_SHIM/ssh"
     export PATH="$SSH_SHIM:$PATH"
     trap 'rm -rf "$SSH_SHIM"' EXIT
