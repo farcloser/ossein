@@ -177,6 +177,7 @@ func (*Agent) WriteFile(_ context.Context, req *pb.WriteFileRequest) (*pb.WriteF
 	if flags.GetCreateParentDirs() {
 		// 0o755 is the standard mode for implicitly created parent directories
 		// inside the container filesystem; 0o750 would break non-root workloads.
+		// #nosec G301 -- see above
 		if err := os.MkdirAll(filepath.Dir(path), stdDirMode); err != nil {
 			return nil, connect.Errorf(connect.CodeInternal, "create parents for %s: %v", path, err)
 		}

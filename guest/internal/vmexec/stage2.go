@@ -780,6 +780,7 @@ func setupCwd(cwd string) error {
 
 	// 0o755 keeps a created cwd traversable by the (possibly non-root)
 	// workload user, matching runc's behavior for a missing cwd.
+	// #nosec G301 -- see above
 	if err := os.MkdirAll(cwd, stdDirMode); err != nil {
 		return fmt.Errorf("create cwd %s: %w", cwd, err)
 	}

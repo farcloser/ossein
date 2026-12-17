@@ -189,7 +189,7 @@ func writeRootfsFile(location, rel, content string) error {
 
 	// 0o644 is the standard perm for /etc/resolv.conf and /etc/hosts: the
 	// container's non-root processes must be able to read them.
-	// #nosec G304 -- target's parents are kernel-confined to the rootfs
+	// #nosec G302 G304 -- mode: see above; target's parents are kernel-confined to the rootfs
 	file, err := os.OpenFile(target, os.O_CREATE|os.O_WRONLY|os.O_TRUNC|unix.O_NOFOLLOW, stdFileMode)
 	if err != nil {
 		return fmt.Errorf("open %s: %w", target, err)

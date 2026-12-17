@@ -332,6 +332,7 @@ func setupAgentCgroup() error {
 	}
 
 	agentCgroup := cgRoot + "/vminitd"
+	// #nosec G301 -- cgroupDirMode, above: the kernel gates the control files whatever this mode
 	if err := os.Mkdir(agentCgroup, cgroupDirMode); err != nil && !os.IsExist(err) {
 		return fmt.Errorf("create %s: %w", agentCgroup, err)
 	}

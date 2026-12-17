@@ -53,6 +53,7 @@ func (*Agent) SetupEmulator(_ context.Context, req *pb.SetupEmulatorRequest) (*p
 
 	// The register pseudo-file always exists on the mounted binfmt_misc; the
 	// mode argument is only used on create and thus never takes effect.
+	// #nosec G306 -- see above
 	if err := os.WriteFile(binfmtRegister, []byte(registration), stdFileMode); err != nil {
 		return nil, connect.Errorf(connect.CodeInternal, "register binfmt %q: %v", req.GetName(), err)
 	}

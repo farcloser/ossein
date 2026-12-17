@@ -102,9 +102,6 @@ type VM struct {
 	network *Network
 }
 
-// Network returns the per-VM network, or nil when the VM has no NIC.
-func (m *VM) Network() *Network { return m.network }
-
 func cmdline(extra []string) string {
 	args := []string{
 		// hvc0 is virtio-console: nothing reaches ConsoleLog until the virtio device probes,
@@ -429,6 +426,9 @@ func rosettaShare() (vz.DirectorySharingDeviceConfiguration, error) {
 
 	return dev, nil
 }
+
+// Network returns the per-VM network, or nil when the VM has no NIC.
+func (m *VM) Network() *Network { return m.network }
 
 // Start boots the VM and returns once it reports running. No wait loop is
 // needed: vz v3.7.1's Start() blocks on the framework's completion handler

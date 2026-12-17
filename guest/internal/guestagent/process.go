@@ -106,6 +106,7 @@ func (a *Agent) CreateProcess(ctx context.Context, req *pb.CreateProcessRequest)
 	}
 
 	// 0o755 matches the standard /run directory mode; the specs inside are 0o600.
+	// #nosec G301 -- see above
 	if err = os.MkdirAll(specDir, stdDirMode); err != nil {
 		return nil, connect.Errorf(connect.CodeInternal, "create spec dir: %v", err)
 	}
