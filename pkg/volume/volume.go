@@ -146,7 +146,7 @@ func writeGitignore(dir string) error {
 	if err := os.WriteFile(
 		filepath.Join(dir, ".gitignore"),
 		[]byte(content),
-		filesystem.FilePermissionsDefault,
+		filesystem.FilePermissionsPrivate,
 	); err != nil {
 		return fmt.Errorf("writing cache .gitignore: %w", err)
 	}

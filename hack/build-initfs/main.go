@@ -127,6 +127,7 @@ func build(inPath, out, initPath string) error {
 	archive.file(trimSlash(initPath), initBinaryMode, binary)
 	archive.trailer()
 
+	// #nosec G306 -- outMode, above: a build artifact with nothing private in it
 	if err := os.WriteFile(out, archive.buf.Bytes(), outMode); err != nil {
 		return fmt.Errorf("writing archive: %w", err)
 	}

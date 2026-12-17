@@ -171,6 +171,10 @@ func (a *Agent) Copy(
 // archive-parsing exposure from the root-privileged agent. Git history holds
 // it if a second path is ever wanted again.
 func materializeRootfs(serial, dest, opts string) error {
+	// dest is a mountpoint: the tmpfs mounted on it just below hides whatever
+	// mode it is created with. Its parents keep theirs, in the guest's own
+	// tree, outside every container's root.
+	// #nosec G301 -- see above
 	if err := os.MkdirAll(dest, stdDirMode); err != nil {
 		return fmt.Errorf("create %s: %w", dest, err)
 	}
@@ -327,6 +331,10 @@ func overlayData(dest, lower string) string {
 // makeOverlayDirs creates the lower/upper/work mountpoints under dest.
 func makeOverlayDirs(dest string) error {
 	for _, sub := range []string{overlayLowerDir, overlayUpperDir, overlayWorkDir} {
+		// The upper dir's mode is the mode of the container's root directory,
+		// which its non-root processes traverse; lower is mounted over, and work
+		// is the kernel's own.
+		// #nosec G301 -- see above
 		if err := os.MkdirAll(dest+sub, stdDirMode); err != nil {
 			return fmt.Errorf("create overlay dir %s: %w", dest+sub, err)
 		}
