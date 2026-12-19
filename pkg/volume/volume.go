@@ -26,7 +26,7 @@ import (
 	"github.com/diskfs/go-diskfs/filesystem/ext4"
 	"github.com/mycophonic/primordium/filesystem"
 	"github.com/mycophonic/primordium/filesystem/dirs"
-	"github.com/mycophonic/primordium/filesystem/flock"
+	"go.farcloser.world/filesystem/flock"
 )
 
 const (
@@ -69,7 +69,7 @@ var ErrCorruptImage = errors.New("cache image failed validation")
 // Close once the VM that mounted it has stopped.
 type Volume struct {
 	Path string
-	lock *os.File
+	lock *flock.Lock
 }
 
 // key derives a stable, filesystem-safe hash from a project directory (or any
@@ -130,7 +130,7 @@ func Ensure(dir string, sizeBytes int64, gitignore bool) (*Volume, error) {
 
 	imagePath := filepath.Join(dir, imageName)
 	if err := ensureImage(imagePath, sizeBytes); err != nil {
-		_ = flock.Unlock(lock)
+		_ = lock.Unlock()
 
 		return nil, err
 	}
@@ -155,11 +155,11 @@ func writeGitignore(dir string) error {
 }
 
 // acquireLock exclusively locks dir/lockName, creating the lock file first
-// (primordium's unix flock locks an EXISTING file — it does not O_CREATE).
+// (flock locks an EXISTING file — it creates none).
 // Returns ErrInUse when another instance already holds the lock. If dir (or
 // the lock file) vanishes mid-acquire — a concurrent PruneUnused won the race —
 // it recreates the directory and retries once.
-func acquireLock(dir string) (*os.File, error) {
+func acquireLock(dir string) (*flock.Lock, error) {
 	lock, err := tryLockOnce(dir)
 	if err == nil || !errors.Is(err, os.ErrNotExist) {
 		return lock, err
@@ -174,7 +174,7 @@ func acquireLock(dir string) (*os.File, error) {
 
 // tryLockOnce is one create-then-flock attempt; acquireLock wraps it with the
 // vanished-directory retry.
-func tryLockOnce(dir string) (*os.File, error) {
+func tryLockOnce(dir string) (*flock.Lock, error) {
 	lockPath := filepath.Join(dir, lockName)
 
 	// #nosec G304 -- lockPath is a fixed ossein-owned path under DataDir()/buildkit
@@ -185,7 +185,7 @@ func tryLockOnce(dir string) (*os.File, error) {
 
 	_ = lockFile.Close()
 
-	lock, err := flock.TryLock(lockPath)
+	lock, err := flock.TryExclusive(lockPath)
 	if err != nil {
 		if errors.Is(err, flock.ErrLockWouldBlock) {
 			return nil, ErrInUse
@@ -214,7 +214,7 @@ func InUse(dir string) (bool, error) {
 		return false, err
 	}
 
-	_ = flock.Unlock(lock)
+	_ = lock.Unlock()
 
 	return false, nil
 }
@@ -225,7 +225,7 @@ func (v *Volume) Close() error {
 		return nil
 	}
 
-	if err := flock.Unlock(v.lock); err != nil {
+	if err := v.lock.Unlock(); err != nil {
 		return fmt.Errorf("releasing cache lock: %w", err)
 	}
 
@@ -271,7 +271,7 @@ func PruneUnused() (freedBytes int64, removed int, err error) {
 		// RemoveAll then deletes out from under its VM.
 		rerr := os.RemoveAll(dir)
 
-		_ = flock.Unlock(lock)
+		_ = lock.Unlock()
 
 		if rerr != nil {
 			return freedBytes, removed, fmt.Errorf("removing %s: %w", dir, rerr)

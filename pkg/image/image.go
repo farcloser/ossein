@@ -21,8 +21,6 @@ package image
 import (
 	"bytes"
 	"context"
-	"crypto/sha256"
-	"encoding/hex"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -35,11 +33,11 @@ import (
 	"github.com/google/go-containerregistry/pkg/name"
 	v1 "github.com/google/go-containerregistry/pkg/v1"
 	"github.com/google/go-containerregistry/pkg/v1/remote"
-	"github.com/mycophonic/primordium/digest"
 	"github.com/mycophonic/primordium/fault"
 	"github.com/mycophonic/primordium/filesystem/dirs"
 	"github.com/mycophonic/primordium/store/cache"
 	"github.com/mycophonic/primordium/store/content"
+	"go.farcloser.world/integrity/digest"
 
 	"github.com/farcloser/ossein/pkg/image/flatten"
 )
@@ -614,9 +612,7 @@ func newResolution(img v1.Image, index []byte, local bool) (resolution, error) {
 
 // bytesDigest is the "sha256:…" digest of raw bytes.
 func bytesDigest(raw []byte) string {
-	sum := sha256.Sum256(raw)
-
-	return "sha256:" + hex.EncodeToString(sum[:])
+	return digest.SHA256.Of(raw).String()
 }
 
 // verifyPinnedRecord checks a record against the digest a pinned ref names

@@ -23,7 +23,7 @@ import (
 	"github.com/mycophonic/primordium/bytesize"
 	"github.com/mycophonic/primordium/filesystem"
 	"github.com/mycophonic/primordium/filesystem/dirs"
-	"github.com/mycophonic/primordium/filesystem/pathcheck"
+	"go.farcloser.world/filesystem/pathcheck"
 	"golang.org/x/sys/unix"
 	"golang.org/x/term"
 

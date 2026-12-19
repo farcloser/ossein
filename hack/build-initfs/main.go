@@ -29,7 +29,7 @@ import (
 	"path/filepath"
 
 	"github.com/mycophonic/primordium/filesystem"
-	"github.com/mycophonic/primordium/filesystem/pathcheck"
+	"go.farcloser.world/filesystem/pathcheck"
 
 	"github.com/farcloser/ossein/internal/protocol"
 )
