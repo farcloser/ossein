@@ -26,6 +26,7 @@ import (
 	"github.com/diskfs/go-diskfs/filesystem/ext4"
 	"github.com/mycophonic/primordium/filesystem"
 	"github.com/mycophonic/primordium/filesystem/dirs"
+	ffilesystem "go.farcloser.world/filesystem"
 	"go.farcloser.world/filesystem/flock"
 )
 
@@ -297,9 +298,9 @@ func diskUsage(path string) int64 {
 
 // ensureImage creates and formats the ext4 image if it does not already exist;
 // a pre-existing image is validated (size + ext4 magic) before reuse. It
-// formats into a temp file, fsyncs it, and renames in (then fsyncs the parent
-// directory), so an interrupted format — process crash or power loss — never
-// leaves a half-written image that a later run would mistake for reusable.
+// formats into a temp file and publishes it at path, so an interrupted format —
+// process crash or power loss — never leaves a half-written image that a later
+// run would mistake for reusable.
 func ensureImage(path string, sizeBytes int64) error {
 	switch info, err := os.Stat(path); {
 	case err == nil:
@@ -332,23 +333,12 @@ func ensureImage(path string, sizeBytes int64) error {
 		return fmt.Errorf("closing cache image: %w", err)
 	}
 
-	// go-diskfs's Close does not sync: fsync the tmp file before the rename
-	// publishes it, so a power loss cannot expose a validly-named empty husk.
-	if err := syncFile(tmp); err != nil {
+	// go-diskfs's Close does not sync: Publish is what makes the image durable,
+	// before it gives it its name.
+	if err := ffilesystem.Publish(tmp, path); err != nil {
 		_ = os.Remove(tmp)
 
-		return fmt.Errorf("syncing cache image: %w", err)
-	}
-
-	if err := os.Rename(tmp, path); err != nil {
-		_ = os.Remove(tmp)
-
-		return fmt.Errorf("finalizing cache image: %w", err)
-	}
-
-	// fsync the parent directory so the rename itself is durable.
-	if err := syncDir(filepath.Dir(path)); err != nil {
-		return fmt.Errorf("syncing cache dir: %w", err)
+		return fmt.Errorf("publishing cache image: %w", err)
 	}
 
 	return nil
@@ -385,47 +375,6 @@ func validateImage(path string, actualSize, expectedSize int64) error {
 				"remove the file (or its directory) to rebuild the cache",
 			ErrCorruptImage, path, int64(ext4MagicOffset),
 		)
-	}
-
-	return nil
-}
-
-// syncFile fsyncs path (open-for-write, Sync, Close), making its blocks
-// durable before a rename publishes them.
-func syncFile(path string) error {
-	handle, err := os.OpenFile(path, os.O_WRONLY, 0) // #nosec G304 -- ossein-owned cache path
-	if err != nil {
-		return fmt.Errorf("opening %s for sync: %w", path, err)
-	}
-
-	if err := handle.Sync(); err != nil {
-		_ = handle.Close()
-
-		return fmt.Errorf("syncing %s: %w", path, err)
-	}
-
-	if err := handle.Close(); err != nil {
-		return fmt.Errorf("closing %s after sync: %w", path, err)
-	}
-
-	return nil
-}
-
-// syncDir fsyncs a directory so a just-renamed entry survives power loss.
-func syncDir(dir string) error {
-	handle, err := os.Open(dir) // #nosec G304 -- ossein-owned cache path
-	if err != nil {
-		return fmt.Errorf("opening %s for sync: %w", dir, err)
-	}
-
-	if err := handle.Sync(); err != nil {
-		_ = handle.Close()
-
-		return fmt.Errorf("syncing %s: %w", dir, err)
-	}
-
-	if err := handle.Close(); err != nil {
-		return fmt.Errorf("closing %s after sync: %w", dir, err)
 	}
 
 	return nil
