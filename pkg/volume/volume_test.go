@@ -7,6 +7,7 @@ import (
 	"errors"
 	"os"
 	"path/filepath"
+	"slices"
 	"testing"
 
 	"github.com/mycophonic/primordium/bytesize"
@@ -68,6 +69,49 @@ func TestEnsureCreatesValidExt4Image(t *testing.T) {
 
 	if got := binary.LittleEndian.Uint16(magic[:]); got != ext4Magic {
 		t.Fatalf("ext4 superblock magic = %#x, want %#x", got, ext4Magic)
+	}
+}
+
+// An interrupted format leaves its temporary file behind; the next Ensure
+// formats over it and moves it to the image's name, leaving nothing beside it.
+func TestEnsureLeavesNoTemporaryFile(t *testing.T) {
+	t.Parallel()
+
+	dir := t.TempDir()
+
+	stale := filepath.Join(dir, imageName+".tmp")
+	if err := os.WriteFile(stale, []byte("cut short"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+
+	vol, err := volume.Ensure(dir, testImageSize, false)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	defer func() { _ = vol.Close() }()
+
+	entries, err := os.ReadDir(dir)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	names := make([]string, 0, len(entries))
+	for _, entry := range entries {
+		names = append(names, entry.Name())
+	}
+
+	if want := []string{imageName, "lock"}; !slices.Equal(names, want) {
+		t.Fatalf("cache directory holds %q, want %q", names, want)
+	}
+
+	info, err := os.Stat(vol.Path)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	if info.Size() != testImageSize {
+		t.Fatalf("image size = %d, want %d", info.Size(), testImageSize)
 	}
 }
 
