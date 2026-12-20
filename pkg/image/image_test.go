@@ -21,8 +21,8 @@ import (
 	"github.com/google/go-containerregistry/pkg/v1/random"
 	"github.com/google/go-containerregistry/pkg/v1/types"
 	"github.com/mycophonic/primordium/bytesize"
-	"github.com/mycophonic/primordium/digest"
 	blobcache "github.com/mycophonic/primordium/store/cache"
+	"go.farcloser.world/integrity/digest"
 
 	"github.com/farcloser/ossein/internal/rootfsblob"
 )

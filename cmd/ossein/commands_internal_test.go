@@ -15,7 +15,7 @@ import (
 
 	"github.com/alecthomas/kong"
 	"github.com/mycophonic/primordium/bytesize"
-	"github.com/mycophonic/primordium/filesystem/pathcheck"
+	"go.farcloser.world/filesystem/pathcheck"
 
 	"github.com/farcloser/ossein/internal/cli"
 )

@@ -12,14 +12,14 @@ package guestartifacts
 
 import (
 	_ "embed"
-	"encoding/hex"
 	"fmt"
 	"os"
 	"path/filepath"
 	"strings"
 
-	"github.com/mycophonic/primordium/digest"
 	"github.com/mycophonic/primordium/filesystem"
+	ffilesystem "go.farcloser.world/filesystem"
+	"go.farcloser.world/integrity/digest"
 )
 
 //go:embed kernel-arm64
@@ -82,7 +82,7 @@ func materialize(cacheRoot, name string, data []byte, stampedDigest string) (str
 		return "", fmt.Errorf("cache dir: %w", err)
 	}
 
-	if err := filesystem.WriteFile(path, data, filesystem.FilePermissionsPrivate); err != nil {
+	if err := ffilesystem.WriteFile(path, data, filesystem.FilePermissionsPrivate); err != nil {
 		// Racing extractors write identical bytes, so losing the race is a
 		// win: on windows the final rename fails with "Access is denied"
 		// while the winner's rename or a reader holds the destination —
@@ -123,13 +123,11 @@ func memoizedDigest(cacheRoot, name string, data []byte) string {
 		}
 	}
 
-	hasher := digest.BLAKE2b256.Hash()
-	_, _ = hasher.Write(data) // hash.Hash.Write never errors
-	sum := hex.EncodeToString(hasher.Sum(nil))
+	sum := digest.BLAKE2b256.Of(data).Hex()
 
 	if binKey != "" {
 		if err := os.MkdirAll(cacheRoot, filesystem.DirPermissionsPrivate); err == nil {
-			_ = filesystem.WriteFile(memoPath, []byte(binKey+" "+sum), filesystem.FilePermissionsPrivate)
+			_ = ffilesystem.WriteFile(memoPath, []byte(binKey+" "+sum), filesystem.FilePermissionsPrivate)
 		}
 	}
 

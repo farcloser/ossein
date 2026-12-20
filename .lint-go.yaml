@@ -57,6 +57,8 @@ golangci:
           main:
             allow:
               - github.com/mycophonic/primordium
+              - go.farcloser.world/filesystem
+              - go.farcloser.world/integrity
               # Virtualization.framework: the fork carrying per-VM vmnet networking.
               - github.com/forkcloser/vz
               # CLI

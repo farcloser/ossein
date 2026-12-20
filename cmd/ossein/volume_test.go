@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/mycophonic/primordium/filesystem/pathcheck"
+	"go.farcloser.world/filesystem/pathcheck"
 )
 
 func TestParseVolumeDirectoryBind(t *testing.T) {

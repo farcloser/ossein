@@ -6,13 +6,13 @@ import (
 	"fmt"
 	"path/filepath"
 
-	"github.com/mycophonic/primordium/filesystem/pathcheck"
+	"go.farcloser.world/filesystem/pathcheck"
 )
 
 // hostPath makes a host path from the command line, one ossein writes,
-// absolute, and refuses one no file can be created at by this platform's rules
-// (primordium's pathcheck). Absolute first: pathcheck refuses "." and "..",
-// which a relative path legitimately carries.
+// absolute, and refuses one no file can be created at by this platform's rules.
+// Absolute first: pathcheck refuses "." and "..", which a relative path
+// legitimately carries.
 func hostPath(value string) (string, error) {
 	abs, err := filepath.Abs(value)
 	if err != nil {
