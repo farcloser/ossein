@@ -221,8 +221,8 @@ github.com/moby/sys/userns v0.2.1 h1:4OvdM7BcPkASbuouHsbW3aeMJSFlYDldBRnXVZhaRk8
 github.com/moby/sys/userns v0.2.1/go.mod h1:IHUYgu/kao6N8YZlp9Cf444ySSvCmDlmzUcYfDHOl28=
 github.com/morikuni/aec v1.1.0 h1:vBBl0pUnvi/Je71dsRrhMBtreIqNMYErSAbEeb8jrXQ=
 github.com/morikuni/aec v1.1.0/go.mod h1:xDRgiq/iw5l+zkao76YTKzKttOp2cwPEne25HDkJnBw=
-github.com/mycophonic/primordium v0.15.2-0.20261220211553-9afed52ab471 h1:7VD8Djl0qnFS9ciWw6bol0Jg+2XYButxvVGAwVTM3P8=
-github.com/mycophonic/primordium v0.15.2-0.20261220211553-9afed52ab471/go.mod h1:XcaIPm2lD5s1naFgrB7IxVZwyILRF+gjBMlvIGUkQ1s=
+github.com/mycophonic/primordium v0.15.2-0.20261221000205-b3d3a187903b h1:LjSwwZ9w0P3J65Ev1/LbmKmZN4fpOjtJMaSHRhgKMgI=
+github.com/mycophonic/primordium v0.15.2-0.20261221000205-b3d3a187903b/go.mod h1:QXi/8JWQ3/uDF0Wbwvw+MqZ4GW7Q9SMtegNCSntVGZA=
 github.com/oklog/ulid/v2 v2.1.2 h1:IEclFb9JNvzYA6MW2SCxbLzcHTVsfqm3PrqGQJH5zec=
 github.com/oklog/ulid/v2 v2.1.2/go.mod h1:rcEKHmBBKfef9DhnvX7y1HZBYxjXb0cP5ExxNsTT1QQ=
 github.com/opencontainers/go-digest v1.0.0 h1:apOUWs51W5PlhuyGyz9FCeeBIOUDA/6nW8Oi/yOhh5U=
