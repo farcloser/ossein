@@ -20,11 +20,11 @@ require (
 	github.com/mdlayher/vsock v1.4.0
 	github.com/moby/buildkit v0.35.2
 	github.com/moby/sys/capability v0.5.0
-	github.com/mycophonic/primordium v0.15.2-0.20261221000205-b3d3a187903b
+	github.com/mycophonic/primordium v0.15.2-0.20261221075048-5003922cc334
 	github.com/opencontainers/runtime-spec v1.3.0
 	github.com/tonistiigi/fsutil v0.0.0-20261211084129-5fbfb202d4e0
 	github.com/vishvananda/netlink v1.3.1
-	go.farcloser.world/filesystem v0.0.0-20261220233710-6ae5b8e6dd73
+	go.farcloser.world/filesystem v0.0.0-20261221025635-c320308c7e17
 	go.farcloser.world/integrity v0.0.0-20261221013456-0a39156ab8e9
 	golang.org/x/sys v0.51.0
 	golang.org/x/term v0.49.0
