@@ -23,7 +23,7 @@ packages:
     registry: local
   # ossein's own tools, beyond limen's canonical set: the proto toolchain
   # `just proto` regenerates the Connect tree with.
-  - name: protocolbuffers/protobuf/protoc@v37.0
+  - name: protocolbuffers/protobuf/protoc@v37.1
   - name: protocolbuffers/protobuf-go/protoc-gen-go@v1.36.12
   # The buildctl `just bench-build` drives ossein's buildkitd with, at the
   # release of the daemon image and the client module (renovate.json groups
