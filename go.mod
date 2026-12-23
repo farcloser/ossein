@@ -24,7 +24,7 @@ require (
 	github.com/opencontainers/runtime-spec v1.3.0
 	github.com/tonistiigi/fsutil v0.0.0-20261211084129-5fbfb202d4e0
 	github.com/vishvananda/netlink v1.3.1
-	go.farcloser.world/filesystem v0.0.0-20261221025635-c320308c7e17
+	go.farcloser.world/filesystem v0.0.0-20261223080325-26492b042f76
 	go.farcloser.world/integrity v0.0.0-20261221013456-0a39156ab8e9
 	golang.org/x/sys v0.51.0
 	golang.org/x/term v0.49.0
