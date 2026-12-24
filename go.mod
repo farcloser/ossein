@@ -25,7 +25,7 @@ require (
 	github.com/tonistiigi/fsutil v0.0.0-20261211084129-5fbfb202d4e0
 	github.com/vishvananda/netlink v1.3.1
 	go.farcloser.world/filesystem v0.0.0-20261223080325-26492b042f76
-	go.farcloser.world/integrity v0.0.0-20261223204445-39b8f0db8fb6
+	go.farcloser.world/integrity v0.0.0-20261224034955-cfd728c73e9e
 	golang.org/x/sys v0.51.0
 	golang.org/x/term v0.49.0
 	google.golang.org/grpc v1.86.0
