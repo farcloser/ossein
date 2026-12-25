@@ -20,7 +20,7 @@ require (
 	github.com/mdlayher/vsock v1.4.0
 	github.com/moby/buildkit v0.35.2
 	github.com/moby/sys/capability v0.5.0
-	github.com/mycophonic/primordium v0.15.2-0.20261224215525-dd0deb7074dd
+	github.com/mycophonic/primordium v0.15.2-0.20261225051140-a30adc9700ed
 	github.com/opencontainers/runtime-spec v1.3.0
 	github.com/tonistiigi/fsutil v0.0.0-20261211084129-5fbfb202d4e0
 	github.com/vishvananda/netlink v1.3.1
