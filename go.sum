@@ -298,8 +298,8 @@ go.farcloser.world/blake3/v2 v2.0.0-rc.6 h1:jAEGcMSq0jhtgEcLbWYptlzm/4yD02tsFKTT
 go.farcloser.world/blake3/v2 v2.0.0-rc.6/go.mod h1:2vtrGI/Dns7OKvS817kn7ZEwUbHVpnTE0zDNGRyZtKU=
 go.farcloser.world/filesystem v0.1.0 h1:ZoG7Z6DYrd+8Mgcyrtet/7JT19x1511sgwJUnJ4DpLI=
 go.farcloser.world/filesystem v0.1.0/go.mod h1:15rVO8DumlyxFZ/Ui+QPokvfZYmRcFiI+zNyX6pvWwU=
-go.farcloser.world/integrity v0.0.0-20261224183448-65ba21899671 h1:5SGc0V2jhWwdmqqlPND4mfD6NVBPxgQweVIJ4wj4/v8=
-go.farcloser.world/integrity v0.0.0-20261224183448-65ba21899671/go.mod h1:hwY1PRCdATliXg5VZcOhWAGMKYuhLF/EReWL4K0FTuE=
+go.farcloser.world/integrity v1.0.0-rc.1 h1:h0e52GJlCPEDMbfkUSLtSSxRxzuncR2UMxHroTGqmzc=
+go.farcloser.world/integrity v1.0.0-rc.1/go.mod h1:hwY1PRCdATliXg5VZcOhWAGMKYuhLF/EReWL4K0FTuE=
 go.farcloser.world/xos v1.0.0-rc.2 h1:T7Aa15RDY/Xvq/EtShlsNXtr/8AuDCV4WvRSBJVvyMM=
 go.farcloser.world/xos v1.0.0-rc.2/go.mod h1:CH9tTFShDzeq7K91bYqsfW48+ntwInBbFcEJuBPWyBI=
 go.opentelemetry.io/auto/sdk v1.2.1 h1:jXsnJ4Lmnqd11kwkBV2LgLoFMZKizbCi5fNZ/ipaZ64=
