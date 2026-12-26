@@ -20,11 +20,11 @@ require (
 	github.com/mdlayher/vsock v1.4.0
 	github.com/moby/buildkit v0.35.2
 	github.com/moby/sys/capability v0.5.0
-	github.com/mycophonic/primordium v0.15.2-0.20261225155350-b32deed99ca6
+	github.com/mycophonic/primordium v0.15.2-0.20261226044307-ced5ad3fae8a
 	github.com/opencontainers/runtime-spec v1.3.0
 	github.com/tonistiigi/fsutil v0.0.0-20261211084129-5fbfb202d4e0
 	github.com/vishvananda/netlink v1.3.1
-	go.farcloser.world/filesystem v0.1.0
+	go.farcloser.world/filesystem v0.2.0
 	go.farcloser.world/integrity v1.0.0-rc.1
 	golang.org/x/sys v0.51.0
 	golang.org/x/term v0.49.0
@@ -82,7 +82,7 @@ require (
 	github.com/ulikunitz/xz v0.5.16 // indirect
 	github.com/vishvananda/netns v0.0.5 // indirect
 	go.farcloser.world/blake3/v2 v2.0.0-rc.6 // indirect
-	go.farcloser.world/xos v1.0.0-rc.2 // indirect
+	go.farcloser.world/xos v1.0.0-rc.3 // indirect
 	go.opentelemetry.io/auto/sdk v1.2.1 // indirect
 	go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc v0.72.0 // indirect
 	go.opentelemetry.io/contrib/instrumentation/net/http/httptrace/otelhttptrace v0.72.0 // indirect
